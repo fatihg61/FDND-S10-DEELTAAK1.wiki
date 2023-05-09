@@ -70,3 +70,81 @@ CLS is een meting van de grootste collectie aan layout shift scores die gegenere
 
 Stel een expliciete breedte en hoogte in voor afbeeldingselementen om opmaakverschuivingen te verminderen en CLS te verbeteren.
 
+## First Contentful Paint (FCP)
+
+## Uitleg
+
+FCP is een meting van de genomen tijd tussen het starten van de pagina en het inladen van het eerste deel van de site. Het kan elk deel van de site zijn maar de meting neemt alleen de volgende elementen mee:
+
+* text
+* images (including background images)
+* <svg> elements
+* non-white <canvas> elements
+
+## Resultaten
+
+## Baseline
+
+![233025180-7baf291d-ef8e-4ae9-9b8d-5465e5fa4bc5](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/49db2b12-2f8e-4e14-9537-a40f9aa252fd)
+
+### User experience (last 28 days)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/c744de0b-a681-420f-881b-d0027fc98c36)
+
+### Meting (Mobile)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/f941544f-8c49-456b-bd01-74701cde1f65)
+
+## Verbeteringen
+
+### Verwijder bronnen die de weergave blokkeren
+
+Bronnen blokkeren de eerste weergave (FP) voor je pagina. Overweeg kritieke JS/css inline te leveren en alle niet-kritieke JS/stijlen uit te stellen
+
+### Beperk niet-gebruikte css
+
+Beperk niet-gebruikte regels uit stylesheets en stel css uit die niet wordt gebruikt voor content boven de vouw zodat er minder bytes worden verbruikt door netwerkactiviteit.
+
+## Speed Index (SI)
+
+## Uitleg
+
+SI is een meting van de genomen tijd tussen het starten van de pagina en het eerste visueel waarneembaar element. Deze score wordt gemeten door een video te nemen van de pagina tijdens het laden en de frames te tellen tussen de start en het eerste visuele element. Er wordt dan gebruik gemaakt van de [Speedline Node.JS module](https://github.com/paulirish/speedline) om een Speed Index te genereren.
+
+## Resultaten
+
+![233025180-7baf291d-ef8e-4ae9-9b8d-5465e5fa4bc5](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/49db2b12-2f8e-4e14-9537-a40f9aa252fd)
+
+### Baseline
+
+![233027570-6eb6f29b-9dca-48ba-afbc-9ba61adce6d8](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/c13dd1f5-b4dc-42e3-8aea-68d922e69b42)
+
+### Meting (Mobile)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/9a6bedda-2f3c-4742-a927-c8f3742787a8)
+
+## Total Blocking Time (TBT)
+
+### Uitleg
+
+TBT is een meting van de totale tijd waarin de gebruiker van een website geblokkeerd wordt van interactie. Dit wordt gemeten door de blocking gedeeltes van alle long tasks te meten en deze op te tellen. Een long task is een taak of evenement die meer dan 50ms duurt. Het blocking gedeelte hiervan is alle genomen tijd na de 50ms. Als een taak bijvoorbeeld 70ms nodig heeft om uit te voeren, dan is het blocking gedeelte dus 20ms.
+
+## Resultaten
+
+### Baseline
+
+![233030912-5a31f7d0-f276-4035-94af-972ffa6e4842](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/83089d98-87f1-49e1-8651-af322ac8e5e4)
+
+### Meting (Mobile)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/b92d2ee2-9447-40dd-8ba5-1ea57929611f)
+
+## Verbetering
+
+### Voorkomen dat verouderde JavaScript wordt geleverd aan moderne browsers
+
+Met polyfills en transformaties kunnen verouderde browsers nieuwe JavaScript-functies gebruiken. Voor moderne browsers is dit meestal niet nodig. Volg voor je gebundelde JavaScript een implementatiestrategie voor moderne scripts op basis van module/nomodule-detectie. Dan beperk je namelijk de hoeveelheid code die naar moderne browsers wordt gestuurd, terwijl oudere browsers ondersteund blijven.
+
+### Primaire threadbewerkingen minimaliseren 
+
+Overweeg de tijd te verminderen die aan het parseren, compileren en uitvoeren van JS wordt besteed. Het leveren van kleinere JS-payloads kan hierbij helpen
