@@ -46,3 +46,27 @@ Beperk niet-gebruikt JavaScript en stel het laden van scripts uit totdat ze nodi
 
 Beperk niet-gebruikte regels uit stylesheets en stel css uit die niet wordt gebruikt voor content boven de vouw zodat er minder bytes worden verbruikt door netwerkactiviteit.
 
+## Cumulative Layout Shift (CLS)
+
+## Uitleg
+
+CLS is een meting van de grootste collectie aan layout shift scores die gegenereerd worden door onverwachte layout shifts. Een layout shift is het evenement dat plaatsneemt op het moment dat een element van positie veranderd tussen frames, oftewel beweegt. Een verzameling van deze layout shifts in een korte tijd wordt een session window genoemd en de session window met de hoogste layout shift score wordt gebruikt als CLS meting. De layout shift score wordt toegewezen gebaseerd op de hoeveelheid beweging.
+
+## Resultaten
+
+![233022175-a9a24115-9e90-4698-8734-8a118e1bfcba](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/f76205d6-c584-463f-85cc-c5f5ca70eb3a)
+
+### User experience (last 28 days)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/09ea8aa6-68b5-4017-8d77-2091a613e216)
+
+### Meting (Mobile)
+
+![image](https://github.com/fatihg61/performance-matters-performance-audit/assets/112856020/a267610a-4a97-4500-a045-e63e5e110768)
+
+## Verbeteringen
+
+### Afbeeldingselementen hebben geen expliciete width en height
+
+Stel een expliciete breedte en hoogte in voor afbeeldingselementen om opmaakverschuivingen te verminderen en CLS te verbeteren.
+
